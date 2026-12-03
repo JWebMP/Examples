@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Public component gallery</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="gallery.css">
+<style>
+body{max-width:64rem;margin:auto;padding:2rem;font:16px/1.5 system-ui;color:#213146}section{margin:2rem 0}
+h1{font-size:2rem}h2{font-size:1.3rem}.icons{display:flex;gap:1em;font-size:26px;align-items:center}
+.md-outlined{font-family:'Material Icons Outlined'}.md-36{font-size:36px}#parcel{display:inline-block}
+.packed{color:#126740;font-weight:bold}#marker{margin-top:80vh;margin-bottom:65vh}
+</style></head><body><h1>Public component gallery</h1><nav><a href="./">Community data examples</a></nav>
+<section><h2>Order actions</h2><div id="orders"></div><output id="packed"></output></section>
+<section><h2>Stock</h2><table id="stock"><thead><tr><th>Item</th><th>Units</th></tr></thead>
+<tbody><tr><td>Notebook</td><td>12</td></tr><tr><td>Pencil</td><td>8</td></tr><tr><td>Ruler</td><td>4</td></tr></tbody></table></section>
+<section><h2>Packing instructions</h2><div id="accordion"><h3>Prepare</h3><div>Count the pages</div><h3>Dispatch</h3><div>Label the parcel</div></div>
+<div id="help"></div><button id="flag">Flag for review</button><button id="move">Move parcel</button><span id="parcel">Parcel</span></section>
+<section><h2>Order value</h2><label>Locale <select id="locale"><option value="en">English</option><option value="de">Deutsch</option></select></label>
+<output id="price"></output></section><section><h2>Icons</h2><div class="icons" id="icons"></div><div id="sky"></div></section>
+<section><h2>Product codes</h2><span id="first"></span><input id="second" aria-label="Second code"></section>
+<section><h2>Code samples</h2><div id="pretty"></div><div id="prism"></div></section>
+<section><h2>Notebook</h2><div id="dialog-example"></div><button id="notify">Notify packer</button>
+<button id="wave" class="waves-effect">Confirm packing</button></section>
+<section><h2>Browser identifiers</h2><output id="identity"></output></section>
+<section id="marker"><h2>Dispatch checkpoint</h2><output id="visits">0</output></section>
+<script src="gallery-vendor.js"></script><script type="module" src="gallery.js"></script></body></html>

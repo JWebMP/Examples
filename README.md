@@ -69,3 +69,11 @@ HTTP_PORT=8080 ./catalog .
 The rabbit-events application serves a browser at `/orders`. Each accepted order goes through the injected RabbitComms publisher and a temporary broker queue. The consumer sends the delivered message through the JWebMP WebSocket bridge. The browser displays the delivered UUID. Maven packages the HTML in the application JAR.
 
 The verifier requires Docker and runs the pinned DevelopmentSuite RabbitMQ fixture twice. Each fixture supplies a loopback port and disposable credentials. It verifies the same user action on JVM and native, malformed input, an unavailable broker, and broker cleanup. The standalone command after packaging is `tools/build-orders.sh /tmp/order-evidence /path/to/DevelopmentSuite/tools/native-fixtures/fixture.py`.
+
+### Public component gallery
+
+Open `/showcase/gallery.html` in the community showcase. Its Java fixtures produce the markup and options for the component samples. The browser build checks the script and stylesheet paths declared by the plugins against the locked npm installation. The native server serves the bundled scripts, fonts and styles locally. The storage sample calls the local and session plugins’ named Guice UUID providers on each request.
+
+Run `JAVA_HOME=/path/to/graalvm tools/verify-reactor.sh /tmp/community-evidence community` with the toolchain above. The verifier checks out the revisions in `tools/community-pins.txt`, installs the Maven dependencies into an empty repository and runs Chromium against both the JVM and native server. Its evidence includes the dependency tree, source revisions, browser results, executable and JAR hashes, and shutdown checks.
+
+The gallery covers Bootstrap dropdowns, DataTables sorting and search, jQuery and jQuery UI, eased motion, locale formatting, six icon fonts, Markdown, keyboard navigation, Prettify and Prism, an animated weather canvas, toast dismissal, a Waves ripple, a once-only waypoint and a Web Awesome dialog. The storage checks compare the identifiers returned by the server after reload and from a separate tab.

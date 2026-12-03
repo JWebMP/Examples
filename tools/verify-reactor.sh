@@ -41,6 +41,16 @@ submodules=(
     JWebMP/plugins/{tsclient,weather-icons,angular,angular-forms,angular-graphql,angular-material}
     GuicedEE/rabbitmq JWebMP/rabbitcomms GuicedEE/web GuicedEE/representations JWebMP/bom JWebMP/parent JWebMP/client JWebMP/testlib JWebMP/core JWebMP/vertx
 )
+mode=${2:-reactor}
+case "$mode" in
+    reactor) ;;
+    community)
+        while read -r module revision; do
+            [[ $module == JWebMP/plugins/weather-icons ]] || submodules+=("$module")
+        done < "$root/tools/community-pins.txt"
+        ;;
+    *) echo "Expected reactor or community" >&2; exit 2 ;;
+esac
 maven=("$root/mvnw" -B -ntp -s "$settings" -is "$settings" "-Dmaven.repo.local=$scratch/maven")
 
 {
@@ -73,6 +83,15 @@ maven=("$root/mvnw" -B -ntp -s "$settings" -is "$settings" "-Dmaven.repo.local=$
         run git -C "$suite/JWebMP/$module" checkout --detach "$revision"
         git -C "$suite/JWebMP/$module" rev-parse HEAD > "$evidence/jwebmp-$module.txt"
     done
+    if [[ $mode == community ]]; then
+        while read -r module revision; do
+            if [[ $(git -C "$suite/$module" rev-parse HEAD) != "$revision" ]]; then
+                run git -C "$suite/$module" fetch --depth=1 origin "$revision"
+                run git -C "$suite/$module" checkout --detach "$revision"
+            fi
+            printf '%s %s\n' "$module" "$(git -C "$suite/$module" rev-parse HEAD)"
+        done < "$root/tools/community-pins.txt" | tee "$evidence/community-sources.log"
+    fi
     fixture_revision=8f1435221b9abd3792027f28fa60eee371af850e
     git -C "$suite" show "$fixture_revision:tools/native-fixtures/fixture.py" > "$scratch/fixture.py"
 } 2>&1 | tee "$evidence/candidate-sources.log"
@@ -83,11 +102,36 @@ maven=("$root/mvnw" -B -ntp -s "$settings" -is "$settings" "-Dmaven.repo.local=$
     dependencies=(-Dmaven.test.skip=true -Dmaven.javadoc.skip=true -Dgpg.skip=true -Dspotless.skip=true)
     run "${maven[@]}" "${dependencies[@]}" -f GuicedEE/services/Maven/flatten-maven-plugin/pom.xml install
     run "${maven[@]}" "${dependencies[@]}" -Pguicedee-boms,jwebmp-boms install
+    if [[ $mode == community ]]; then
+        modules=(GuicedEE/native-image)
+        while read -r module revision; do
+            modules+=("$module")
+            if ! grep -Fq "<subproject>$module</subproject>" .jwebmp-examples-dependencies.xml; then
+                sed -i "\|</subprojects>|i\        <subproject>$module</subproject>" .jwebmp-examples-dependencies.xml
+            fi
+        done < "$root/tools/community-pins.txt"
+        projects=$(IFS=,; echo "${modules[*]}")
+        run "${maven[@]}" "${dependencies[@]}" -f .jwebmp-examples-dependencies.xml -pl "$projects" -am -T 4 install
+        exit
+    fi
     run "${maven[@]}" "${dependencies[@]}" -f .jwebmp-examples-dependencies.xml -pl JWebMP/plugins/angular-maven-plugin,JWebMP/plugins/angular-forms,JWebMP/plugins/angular-graphql,JWebMP/plugins/angular-material,GuicedEE/native-image -am -T 4 install
     for module in GuicedEE/services/Libraries/rabbitmq-client GuicedEE/services/Vert.x/vertx-rabbitmq GuicedEE/rabbitmq JWebMP/rabbitcomms; do
         run "${maven[@]}" "${dependencies[@]}" "-Dmaven.reactor.outputRepository=$scratch/outputs/${module##*/}" -f "$module/pom.xml" install
     done
 ) 2>&1 | tee "$evidence/candidate-build.log"
+
+if [[ $mode == community ]]; then
+    (
+        cd "$root"
+        HTTP_ENABLED=false HTTPS_ENABLED=false run "${maven[@]}" -Pcommunity-showcase -pl community-showcase -am clean package
+        run "${maven[@]}" -Pcommunity-showcase -pl community-showcase dependency:tree
+        cd core-vertx/browser
+        run npm ci --ignore-scripts --no-fund --no-audit
+        run ./node_modules/.bin/playwright install chromium --only-shell
+        run "$root/tools/build-showcase.sh" "$evidence/showcase"
+    ) 2>&1 | tee "$evidence/showcase.log"
+    exit
+fi
 
 (
     cd "$root"

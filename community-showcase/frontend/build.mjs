@@ -1,4 +1,5 @@
 import {build} from 'esbuild';
+import {buildGallery} from "../gallery/build.mjs";
 import {copyFile, readFile, readdir, writeFile} from 'node:fs/promises';
 import {basename, join} from 'node:path';
 
@@ -15,4 +16,5 @@ await copyFile('node_modules/c3/c3.min.js', join(out, 'c3.min.js'));
 await copyFile('node_modules/c3/c3.min.css', join(out, 'c3.min.css'));
 await copyFile('traffic.html', join(out, 'traffic.html'));
 await copyFile('index.html', join(out, 'index.html'));
+await buildGallery(build, out);
 await writeFile(join(out, 'assets.txt'), (await readdir(out)).filter(f => f !== 'assets.txt').sort().join('\n'));

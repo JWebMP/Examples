@@ -22,6 +22,7 @@ public final class ShowcaseRoutes implements VertxRouterConfigurator<ShowcaseRou
                 }
             }
         } catch (IOException error) { throw new UncheckedIOException(error); }
+        router.post("/showcase/identity").consumes("application/json").handler(StorageIdentity::reply);
         router.getWithRegex("^/showcase$").handler(ctx -> ctx.redirect("/showcase/"));
         router.get("/showcase/*").handler(ctx -> {
             String name = ctx.request().path().substring("/showcase/".length());

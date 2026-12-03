@@ -26,6 +26,29 @@
         <dependency><groupId>com.jwebmp.plugins</groupId><artifactId>d3</artifactId><scope>provided</scope></dependency>
         <dependency><groupId>com.jwebmp.plugins</groupId><artifactId>easy-pie-chart</artifactId><scope>provided</scope></dependency>
         <dependency><groupId>com.jwebmp.plugins</groupId><artifactId>jqplot</artifactId><scope>provided</scope></dependency>
+        <dependency><groupId>com.jwebmp.plugins</groupId><artifactId>bootstrap</artifactId><scope>provided</scope></dependency>
+        <dependency><groupId>com.jwebmp.plugins</groupId><artifactId>data-tables</artifactId><scope>provided</scope></dependency>
+        <dependency><groupId>com.jwebmp.plugins</groupId><artifactId>easing-effects</artifactId><scope>provided</scope></dependency>
+        <dependency><groupId>com.jwebmp.plugins</groupId><artifactId>font-awesome</artifactId><scope>provided</scope></dependency>
+        <dependency><groupId>com.jwebmp.plugins</groupId><artifactId>globalize</artifactId><scope>provided</scope></dependency>
+        <dependency><groupId>com.jwebmp.plugins</groupId><artifactId>glyphicons</artifactId><scope>provided</scope></dependency>
+        <dependency><groupId>com.jwebmp.plugins</groupId><artifactId>jquery</artifactId><scope>provided</scope></dependency>
+        <dependency><groupId>com.jwebmp.plugins</groupId><artifactId>jquery-ui</artifactId><scope>provided</scope></dependency>
+        <dependency><groupId>com.jwebmp.plugins</groupId><artifactId>localstorage</artifactId></dependency>
+        <dependency><groupId>com.jwebmp.plugins</groupId><artifactId>ngx-markdown</artifactId><scope>provided</scope></dependency>
+        <dependency><groupId>com.jwebmp.plugins</groupId><artifactId>material-design-icons</artifactId><scope>provided</scope></dependency>
+        <dependency><groupId>com.jwebmp.plugins</groupId><artifactId>material-icons</artifactId><scope>provided</scope></dependency>
+        <dependency><groupId>com.jwebmp.plugins</groupId><artifactId>plus-as-tab</artifactId><scope>provided</scope></dependency>
+        <dependency><groupId>com.jwebmp.plugins</groupId><artifactId>prettify</artifactId><scope>provided</scope></dependency>
+        <dependency><groupId>com.jwebmp.plugins</groupId><artifactId>prism</artifactId><scope>provided</scope></dependency>
+        <dependency><groupId>com.jwebmp.plugins</groupId><artifactId>sessionstorage</artifactId></dependency>
+        <dependency><groupId>com.jwebmp.plugins</groupId><artifactId>skycons</artifactId><scope>provided</scope></dependency>
+        <dependency><groupId>com.jwebmp.plugins</groupId><artifactId>themify-icons</artifactId><scope>provided</scope></dependency>
+        <dependency><groupId>com.jwebmp.plugins</groupId><artifactId>toastr</artifactId><scope>provided</scope></dependency>
+        <dependency><groupId>com.jwebmp.plugins</groupId><artifactId>waveseffect</artifactId><scope>provided</scope></dependency>
+        <dependency><groupId>com.jwebmp.plugins</groupId><artifactId>waypoints</artifactId><scope>provided</scope></dependency>
+        <dependency><groupId>com.jwebmp.plugins</groupId><artifactId>weather-icons</artifactId><scope>provided</scope></dependency>
+        <dependency><groupId>com.jwebmp.plugins</groupId><artifactId>web-awesome</artifactId><scope>provided</scope></dependency>
     </dependencies>
 
     <build>
@@ -44,7 +67,7 @@
                     </execution>
                     <execution><id>bundle-browser-assets</id><phase>prepare-package</phase><goals><goal>exec</goal></goals>
                         <configuration><workingDirectory>${project.basedir}/frontend</workingDirectory><executable>bash</executable>
-                            <arguments><argument>-ec</argument><argument>npm ci --no-audit --no-fund &amp;&amp; npm run build</argument></arguments>
+                            <arguments><argument>-ec</argument><argument>npm ci --no-audit --no-fund &amp;&amp; npm ci --prefix ../gallery --ignore-scripts --no-audit --no-fund &amp;&amp; npm run build</argument></arguments>
                         </configuration>
                     </execution>
                 </executions>

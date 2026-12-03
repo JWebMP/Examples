@@ -1,5 +1,6 @@
 module com.jwebmp.examples.showcase {
     requires com.jwebmp.vertx;
+    uses com.jwebmp.core.services.IPageConfigurator;
     requires static com.jwebmp.plugins.agcharts;
     requires static com.jwebmp.plugins.aggrid;
     requires static com.jwebmp.plugins.fullcalendar;
@@ -9,6 +10,29 @@ module com.jwebmp.examples.showcase {
     requires static com.jwebmp.plugins.easypiechart;
     requires static com.jwebmp.plugins.jqplot;
     requires static com.jwebmp.core.base.angular.client;
+    requires static com.jwebmp.plugins.bootstrap;
+    requires static com.jwebmp.plugins.datatable;
+    requires static com.jwebmp.plugins.easingeffects;
+    requires static com.jwebmp.plugins.fontawesome5;
+    requires static com.jwebmp.plugins.globalize.cultures;
+    requires static com.jwebmp.plugins.glyphicons;
+    requires static com.jwebmp.plugins.jquery;
+    requires static com.jwebmp.plugins.jqueryui;
+    requires com.jwebmp.plugins.security.localstorage;
+    requires static com.jwebmp.plugins.markdown;
+    requires static com.jwebmp.plugins.materialdesignicons;
+    requires static com.jwebmp.plugins.materialicons;
+    requires static com.jwebmp.plugins.plusastab;
+    requires static com.jwebmp.plugins.prettify;
+    requires static com.jwebmp.plugins.prism;
+    requires com.jwebmp.plugins.security.sessionstorage;
+    requires static com.jwebmp.plugins.skycons;
+    requires static com.jwebmp.plugins.themify.icons;
+    requires static com.jwebmp.plugins.toastr;
+    requires static com.jwebmp.plugins.waveseffect;
+    requires static com.jwebmp.plugins.waypoints;
+    requires static com.jwebmp.plugins.weathericons;
+    requires static com.jwebmp.webawesome;
     requires com.guicedee.nativeimage;
 
     opens com.jwebmp.examples.showcase to com.google.guice, com.jwebmp.vertx;

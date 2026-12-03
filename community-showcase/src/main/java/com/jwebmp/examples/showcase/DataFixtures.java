@@ -37,6 +37,7 @@ public final class DataFixtures {
 
     private static void generate(Path output) throws Exception {
         var dir = Files.createDirectories(output);
+        GalleryFixtures.write(dir);
         var orders = List.of(Map.of("item", "Notebook", "units", 12), Map.of("item", "Pencil", "units", 8),
                 Map.of("item", "Ruler", "units", 4));
         var grid = new AgGridOptions<>().setRowData(orders).setColumnDefs(List.of(
