@@ -60,7 +60,12 @@ case "$mode" in
             [[ $module == JWebMP/plugins/weather-icons ]] || submodules+=("$module")
         done < "$root/tools/community-pins.txt"
         ;;
-    *) echo "Expected reactor or community" >&2; exit 2 ;;
+    licensed-data)
+        : "${LICENSED_EXAMPLE_ENV:?Set LICENSED_EXAMPLE_ENV to the entitled runner settings file}"
+        export LICENSED_EXAMPLE_ENV=$(realpath "$LICENSED_EXAMPLE_ENV")
+        submodules+=(JWebMP/plugins/{agcharts,agcharts-enterprise,aggrid,aggrid-enterprise,fullcalendar,fullcalendar-pro})
+        ;;
+    *) echo "Expected reactor, community or licensed-data" >&2; exit 2 ;;
 esac
 maven=("$root/mvnw" -B -ntp -s "$settings" -is "$settings" "-Dmaven.repo.local=$scratch/maven")
 
@@ -106,11 +111,11 @@ maven=("$root/mvnw" -B -ntp -s "$settings" -is "$settings" "-Dmaven.repo.local=$
         use_revision "JWebMP/$module" "$revision"
         git -C "$suite/JWebMP/$module" rev-parse HEAD > "$evidence/jwebmp-$module.txt"
     done
-    if [[ $mode == community ]]; then
+    if [[ $mode != reactor ]]; then
         while read -r module revision; do
             use_revision "$module" "$revision"
             printf '%s %s\n' "$module" "$(git -C "$suite/$module" rev-parse HEAD)"
-        done < "$root/tools/community-pins.txt" | tee "$evidence/community-sources.log"
+        done < "$root/tools/$mode-pins.txt" | tee "$evidence/$mode-sources.log"
     fi
     fixture_revision=8f1435221b9abd3792027f28fa60eee371af850e
     git -C "$suite" show "$fixture_revision:tools/native-fixtures/fixture.py" > "$scratch/fixture.py"
@@ -122,16 +127,25 @@ maven=("$root/mvnw" -B -ntp -s "$settings" -is "$settings" "-Dmaven.repo.local=$
     dependencies=(-Dmaven.test.skip=true -Dmaven.javadoc.skip=true -Dgpg.skip=true -Dspotless.skip=true)
     run "${maven[@]}" "${dependencies[@]}" -f GuicedEE/services/Maven/flatten-maven-plugin/pom.xml install
     run "${maven[@]}" "${dependencies[@]}" -Pguicedee-boms,jwebmp-boms install
-    if [[ $mode == community ]]; then
+    if [[ $mode != reactor ]]; then
         modules=(GuicedEE/native-image)
         while read -r module revision; do
             modules+=("$module")
             if ! grep -Fq "<subproject>$module</subproject>" .jwebmp-examples-dependencies.xml; then
                 sed -i "\|</subprojects>|i\        <subproject>$module</subproject>" .jwebmp-examples-dependencies.xml
             fi
-        done < "$root/tools/community-pins.txt"
+        done < "$root/tools/$mode-pins.txt"
+        if [[ $mode == licensed-data ]]; then
+            modules+=(GuicedEE/services/Libraries/mapstruct)
+            sed -i '\|</subprojects>|i\        <subproject>GuicedEE/services/Libraries/mapstruct</subproject>' .jwebmp-examples-dependencies.xml
+        fi
         projects=$(IFS=,; echo "${modules[*]}")
         run "${maven[@]}" "${dependencies[@]}" -f .jwebmp-examples-dependencies.xml -pl "$projects" -am -T 4 install
+        if [[ $mode == licensed-data ]]; then
+            for module in JWebMP/client JWebMP/plugins/{aggrid-enterprise,agcharts-enterprise,fullcalendar,fullcalendar-pro}; do
+                run "${maven[@]}" -Dguiced.version=2.7.0-SNAPSHOT -Dmaven.javadoc.skip=true -Dgpg.skip=true -f "$module/pom.xml" clean install
+            done
+        fi
         exit
     fi
     while read -r artifact snapshot jar_sha pom_sha; do
@@ -147,6 +161,16 @@ maven=("$root/mvnw" -B -ntp -s "$settings" -is "$settings" "-Dmaven.repo.local=$
         run "${maven[@]}" "${dependencies[@]}" "-Dmaven.reactor.outputRepository=$scratch/outputs/${module##*/}" -f "$module/pom.xml" install
     done
 ) 2>&1 | tee "$evidence/candidate-build.log"
+
+if [[ $mode == licensed-data ]]; then
+    (
+        cd "$root"
+        run "${maven[@]}" -Plicensed-data -pl licensed-data clean package
+        run "${maven[@]}" -Plicensed-data -pl licensed-data dependency:tree
+        run "$root/licensed-data/verify.sh" "$evidence/licensed-data"
+    ) 2>&1 | tee "$evidence/licensed-data.log"
+    exit
+fi
 
 if [[ $mode == community ]]; then
     (

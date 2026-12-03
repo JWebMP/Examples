@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Licensed order examples</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{max-width:60rem;margin:auto;padding:1rem;font:1rem/1.5 system-ui}label{display:block;margin:.5rem 0}#grid,#chart{height:330px}section{margin:2rem 0}</style>
+<script defer src="/vendor/grid.js"></script><script defer src="/vendor/charts.js"></script>
+<script defer src="/vendor/core.js"></script><script defer src="/vendor/premium-common.js"></script>
+<script defer src="/vendor/resource.js"></script><script defer src="/vendor/scrollgrid.js"></script>
+<script defer src="/vendor/timeline.js"></script><script defer src="/vendor/resource-timeline.js"></script>
+<script defer src="/app.js"></script></head><body>
+<h1>Licensed order examples</h1>
+<form id="licenses" autocomplete="off">
+<label>AG Grid Enterprise license <input type="password" id="grid-key" required></label>
+<label>AG Charts Enterprise license <input type="password" id="chart-key" required></label>
+<label>FullCalendar Premium license <input type="password" id="calendar-key" required></label>
+<button type="submit">Load orders</button></form>
+<p role="status" id="status"></p>
+<div id="examples" hidden>
+<section><h2>Orders by region</h2><div id="grid"></div></section>
+<section><h2>Units by item and region</h2><div id="chart"></div><button id="export" type="button">Export heatmap</button>
+<a id="png" download="order-heatmap.png" hidden>Download PNG</a></section>
+<section><h2>Dispatch schedule</h2><div id="calendar"></div><output id="booking"></output></section>
+</div></body></html>

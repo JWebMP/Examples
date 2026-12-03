@@ -25,6 +25,10 @@
 
     <profiles>
         <profile>
+            <id>licensed-data</id>
+            <subprojects><subproject>licensed-data</subproject></subprojects>
+        </profile>
+        <profile>
             <id>licensed-gallery</id>
             <subprojects><subproject>licensed-gallery</subproject></subprojects>
         </profile>
