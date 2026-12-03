@@ -26,6 +26,10 @@ public class CatalogHome extends DivSimple<CatalogHome> implements INgComponent<
         link.setText("Field notebook");
         link.addAttribute("routerLink", "/products/notebook");
         add(link);
+        var productCard = new Link<>();
+        productCard.setText("Generated product card");
+        productCard.addAttribute("href", "/generated/products/notebook");
+        add(productCard);
         add(new RouterOutlet<>());
     }
 }

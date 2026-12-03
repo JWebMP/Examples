@@ -9,6 +9,11 @@ permissions:
 
 jobs:
   reactor:
+    name: ${{ matrix.suite }}
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [reactor, community]
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
@@ -40,12 +45,12 @@ jobs:
           fi
 
       - name: Run clean Maven, JVM and native checks
-        run: tools/verify-reactor.sh reactor-evidence
+        run: tools/verify-reactor.sh reactor-evidence "${{ matrix.suite }}"
 
       - name: Upload run evidence
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: jwebmp-reactor-${{ github.run_id }}-${{ github.run_attempt }}
+          name: jwebmp-${{ matrix.suite }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: reactor-evidence/
           if-no-files-found: warn

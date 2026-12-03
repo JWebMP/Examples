@@ -25,13 +25,13 @@ public final class CatalogServer implements IGuiceDiscovery<CatalogServer> {
 
     @Override
     public List<Class<?>> classes() {
-        return List.of(CatalogApp.class, CatalogHome.class, NotebookPage.class, StockEndpoint.class);
+        return List.of(CatalogApp.class, CatalogHome.class, NotebookPage.class, StockEndpoint.class, ProductCardEndpoint.class);
     }
 
     public static final class NativeConfiguration implements GuiceNativeConfiguration {
         @Override
         public void configure(GuiceNativeRegistration registration) {
-            registration.reflect(CatalogServer.class, CatalogApp.class, CatalogHome.class, NotebookPage.class, StockEndpoint.class);
+            registration.reflect(CatalogServer.class, CatalogApp.class, CatalogHome.class, NotebookPage.class, StockEndpoint.class, ProductCardEndpoint.class);
         }
     }
 }

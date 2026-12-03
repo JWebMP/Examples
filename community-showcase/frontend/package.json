@@ -1,0 +1,13 @@
+{
+  "name": "jwebmp-community-showcase",
+  "private": true,
+  "type": "module",
+  "scripts": {"build": "node build.mjs"},
+  "dependencies": {
+    "@fullcalendar/core": "6.1.21", "@fullcalendar/daygrid": "6.1.21",
+    "ag-charts-community": "^13.0.0", "ag-grid-community": "^35.0.0",
+    "c3": "0.7.20", "chart.js": "^4.5.1", "d3": "7.9.0",
+    "easy-pie-chart": "2.1.7", "jquery": "3.7.1", "jqplot": "1.0.9"
+  },
+  "devDependencies": {"esbuild": "^0.27.0"}
+}

@@ -7,6 +7,7 @@
     </parent>
     <artifactId>angular-catalog</artifactId>
     <dependencies>
+        <dependency><groupId>com.jwebmp.examples</groupId><artifactId>product-export</artifactId><version>${project.version}</version></dependency>
         <dependency><groupId>com.jwebmp.plugins</groupId><artifactId>angular-forms</artifactId></dependency>
         <dependency><groupId>com.jwebmp.plugins</groupId><artifactId>angular-material</artifactId></dependency>
         <dependency><groupId>com.jwebmp.plugins</groupId><artifactId>angular-graphql</artifactId></dependency>
@@ -16,6 +17,13 @@
     <build>
         <finalName>angular-catalog</finalName>
         <plugins>
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId><artifactId>build-helper-maven-plugin</artifactId><version>3.6.1</version>
+                <executions><execution>
+                    <id>compile-generated-product</id><phase>generate-sources</phase><goals><goal>add-source</goal></goals>
+                    <configuration><sources><source>${project.build.directory}/generated-sources/product</source></sources></configuration>
+                </execution></executions>
+            </plugin>
             <plugin>
                 <groupId>com.jwebmp.plugins</groupId>
                 <artifactId>angular-maven-plugin</artifactId>
@@ -29,6 +37,16 @@
             <plugin>
                 <groupId>org.codehaus.mojo</groupId><artifactId>exec-maven-plugin</artifactId>
                 <executions><execution>
+                    <id>generate-product-binding</id><phase>generate-sources</phase><goals><goal>exec</goal></goals>
+                    <configuration>
+                        <executable>${java.home}/bin/java</executable>
+                        <arguments>
+                            <argument>-cp</argument><classpath/>
+                            <argument>com.jwebmp.examples.product.ProductExport</argument>
+                            <argument>${project.build.directory}/generated-sources/product</argument>
+                        </arguments>
+                    </configuration>
+                </execution><execution>
                     <id>package-angular-production-assets</id><phase>prepare-package</phase><goals><goal>exec</goal></goals>
                     <configuration>
                         <executable>bash</executable>

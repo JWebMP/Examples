@@ -18,3 +18,14 @@ python tools/verify-licensed-browser.py --node-modules "$env:ENTITLED_NODE_MODUL
 ```
 
 The JSON receipt records package versions, Chromium, CDN loader digests and the result of each assertion. Any failure yields a nonzero process exit. The browser closes its contexts and exits after the checks.
+
+## Packaged Java gallery
+
+On Linux x86-64, use Maven 4, GraalVM Community JDK 25, Python Playwright and its Chromium headless shell. Install the candidate Font Awesome Pro and Web Awesome Pro Java wrappers in the Maven repository used for verification. Check that Git ignores the local settings file before supplying the two kit variables above.
+
+```bash
+git check-ignore .env.licensed-examples.local
+licensed-gallery/verify.sh .env.licensed-examples.local /tmp/licensed-gallery-evidence
+```
+
+The script compiles the JPMS application, traces the JVM journey and builds the native executable. Each launcher binds a disposable loopback port. Chromium checks the light house icon, selects Durban in the Pro combobox, requests an unknown route and verifies that the listener closes. The evidence directory contains the JVM and native receipts, the native executable and the hashes of the application and resolved runtime modules. The kits load in Chromium from their approved CDNs. This fixture covers JVM and native packaging.

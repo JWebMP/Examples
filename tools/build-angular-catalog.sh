@@ -12,6 +12,9 @@ mkdir -p "$bundle" "$scratch/trace"
 unzip -q "$target/angular-catalog.jar" 'webroot/*' -d "$bundle"
 entries=("$target/angular-catalog.jar" "$target"/lib/*.jar)
 classpath=$(IFS=:; echo "${entries[*]}")
+mkdir "$scratch/client"
+"$graal/bin/javac" -proc:none -cp "$classpath" -d "$scratch/client" "$root/angular-catalog/client/ProductBindingClient.java"
+export CATALOG_CLIENT_CLASSPATH="$scratch/client:$classpath"
 main=com.jwebmp.examples.catalog.CatalogServer
 verify=(python3 "$root/tools/verify-web-app.py" "$root/core-vertx/browser/catalog.mjs")
 "${verify[@]}" "$evidence/jvm.log" "$graal/bin/java" "-agentlib:native-image-agent=config-output-dir=$scratch/trace" \

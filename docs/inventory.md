@@ -1,11 +1,18 @@
 # JWebMP component and plugin inventory
 
-The JWebMP Examples catalog will cover 51 Maven artifacts from DevSuite's
-`jwebmp` and `jwebmp-boms` profiles. Each row identifies the example that will
-exercise the pinned artifact, its expected result and its delivery issues.
-The Examples candidate contains the initial README. The named examples below
-are planned for the reactor and example work that follows
-[JWebMP Examples #1](https://github.com/JWebMP/Examples/issues/1).
+The original catalog identifies 51 Maven artifacts from the DevelopmentSuite
+`jwebmp` and `jwebmp-boms` profiles. The source links in the matrix record the
+planning baseline. The executable examples below exercise those components.
+The verification commands and dependency pins are in the [reactor README](../README.md).
+
+| Example | Observable verification | Evidence |
+| --- | --- | --- |
+| [Starter](../reactor-smoke) | The test lifecycle runs. The JVM and native renderer produce the packaged HTML byte for byte. | [Starter verification](https://github.com/JWebMP/Examples/pull/64) |
+| [Core and Vert.x](../core-vertx) | Chromium loads the discovered page and correlates a WebSocket reply on JVM, native and jlink. | [Core verification](https://github.com/JWebMP/Examples/pull/65) |
+| [Angular catalog](../angular-catalog) | The generated production frontend covers deep links, forms, a Material panel and stock queries. The Java binding consumer compares the served notebook and source, including unknown-SKU handling. | [Angular](https://github.com/JWebMP/Examples/pull/66), [generator](https://github.com/JWebMP/Examples/pull/67), [client verification](https://github.com/JWebMP/Examples/pull/73) |
+| [RabbitMQ order feed](../rabbit-events) | A disposable broker delivers a browser order and its correlation ID on JVM and native. | [Broker verification](https://github.com/JWebMP/Examples/pull/68) |
+| [Community data and component gallery](../community-showcase) | Chromium exercises eight data plugins and 23 component plugins on both servers. | [Data](https://github.com/JWebMP/Examples/pull/71), [gallery verification](https://github.com/JWebMP/Examples/pull/72) |
+| [Licensed examples](licensed-browser.md) | The entitled runner covers five browser fixtures. A separate packaged Java gallery exercises Font Awesome Pro and Web Awesome Pro on JVM and native. | [Five browser fixtures](https://github.com/JWebMP/Examples/pull/69), [packaged gallery](https://github.com/JWebMP/Examples/pull/70) |
 
 ## Source candidates
 

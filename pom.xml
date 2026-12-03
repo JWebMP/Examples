@@ -18,9 +18,21 @@
     <subprojects>
         <subproject>reactor-smoke</subproject>
         <subproject>core-vertx</subproject>
+        <subproject>product-export</subproject>
         <subproject>rabbit-events</subproject>
         <subproject>angular-catalog</subproject>
     </subprojects>
+
+    <profiles>
+        <profile>
+            <id>licensed-gallery</id>
+            <subprojects><subproject>licensed-gallery</subproject></subprojects>
+        </profile>
+        <profile>
+            <id>community-showcase</id>
+            <subprojects><subproject>community-showcase</subproject></subprojects>
+        </profile>
+    </profiles>
 
     <dependencyManagement>
         <dependencies>

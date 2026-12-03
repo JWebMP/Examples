@@ -29,7 +29,7 @@ After verification, run the generated fixture from the repository root. The JAR 
 cmp /tmp/jwebmp-jvm.html /tmp/jwebmp-native.html
 ```
 
-DevelopmentSuite tracks this repository at `JWebMP/examples`. Use `git submodule update --init --recursive` in a clean DevelopmentSuite checkout with access to its submodules, then compare `git ls-tree HEAD JWebMP/examples` with `git -C JWebMP/examples rev-parse HEAD`. The [reactor issue](https://github.com/JWebMP/Examples/issues/2) tracks the matching DevSuite gitlink update.
+DevelopmentSuite tracks this repository at `JWebMP/examples`. Use `git submodule update --init --recursive` in a clean DevelopmentSuite checkout with access to its submodules, then compare `git ls-tree HEAD JWebMP/examples` with `git -C JWebMP/examples rev-parse HEAD`. Running the verifier inside the pinned submodule automatically uses the enclosing DevelopmentSuite revision and its dependency gitlinks. Run both `tools/verify-reactor.sh /tmp/jwebmp-reactor reactor` and `tools/verify-reactor.sh /tmp/jwebmp-community community`. Each run records the enclosing revision, the Examples revision, recursive dependency pins and artifact hashes. The licensed fixture receipts and runner instructions are in [Licensed browser examples](docs/licensed-browser.md).
 
 ## Core and Vert.x
 
@@ -64,8 +64,24 @@ tar -xzf catalog/catalog-native.tar.gz
 HTTP_PORT=8080 ./catalog .
 ```
 
+### Generated product card
+
+The catalog also links to `/generated/products/notebook`. Maven invokes the JavaSourceExporter service on the bundled notebook.json, compiles its generated NotebookCard factory into the application and serves the reconstructed component. The read-only route `/generated/source/NotebookCard.java` runs the same export on demand using that fixed fixture. Chromium checks the two product fields and the unknown-SKU response. It compares the runtime export byte for byte with the source Maven compiled.
+
+The Java generator runs at build time and in the explicit runtime export. Its client supplies the export SPI in both modes. The TypeScript client supplies the catalog’s compiled query declarations and quantity signal. The JavaScript executes in the browser. The native distribution contains the HTTP application and the compiled Angular assets. The core example exercises the linked-image launcher separately.
+
+The catalog verifier also compiles `angular-catalog/client/ProductBindingClient.java` against the packaged dependencies. This JVM consumer loads the generated notebook binding, uses its SKU to fetch the product, compares the rendered markup and exported Java source, and checks the missing-product response against each server. The Java Generator Client supplies the exporter contract at build time and at server runtime. The sample uses JDK HTTP for transport. The TypeScript Client supplies the annotations and data type for the generated Angular stock query. Its compiled browser client verifies the GraphQL success and error responses and updates the visible stock and quantity. The thin, module-path starter has a separate jlink check. These catalog checks use the JVM and native distributions with the production frontend assets.
+
 ### RabbitMQ order feed
 
 The rabbit-events application serves a browser at `/orders`. Each accepted order goes through the injected RabbitComms publisher and a temporary broker queue. The consumer sends the delivered message through the JWebMP WebSocket bridge. The browser displays the delivered UUID. Maven packages the HTML in the application JAR.
 
 The verifier requires Docker and runs the pinned DevelopmentSuite RabbitMQ fixture twice. Each fixture supplies a loopback port and disposable credentials. It verifies the same user action on JVM and native, malformed input, an unavailable broker, and broker cleanup. The standalone command after packaging is `tools/build-orders.sh /tmp/order-evidence /path/to/DevelopmentSuite/tools/native-fixtures/fixture.py`.
+
+### Public component gallery
+
+Open `/showcase/gallery.html` in the community showcase. Its Java fixtures produce the markup and options for the component samples. The browser build checks the script and stylesheet paths declared by the plugins against the locked npm installation. The native server serves the bundled scripts, fonts and styles locally. The storage sample calls the local and session plugins’ named Guice UUID providers on each request.
+
+Run `JAVA_HOME=/path/to/graalvm tools/verify-reactor.sh /tmp/community-evidence community` with the toolchain above. The verifier checks out the revisions in `tools/community-pins.txt`, installs the Maven dependencies into an empty repository and runs Chromium against both the JVM and native server. Its evidence includes the dependency tree, source revisions, browser results, executable and JAR hashes, and shutdown checks.
+
+The gallery covers Bootstrap dropdowns, DataTables sorting and search, jQuery and jQuery UI, eased motion, locale formatting, six icon fonts, Markdown, keyboard navigation, Prettify and Prism, an animated weather canvas, toast dismissal, a Waves ripple, a once-only waypoint and a Web Awesome dialog. The storage checks compare the identifiers returned by the server after reload and from a separate tab.

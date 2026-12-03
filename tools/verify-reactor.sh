@@ -33,6 +33,17 @@ mkdir "$scratch/maven"
 
 candidate=$(<"$root/tools/candidate.txt")
 candidate_url=https://github.com/GuicedEE/DevelopmentSuite.git
+parent=$(git -C "$root" rev-parse --show-superproject-working-tree)
+if [[ -n $parent && $(git -C "$parent" config -f .gitmodules --get submodule.JWebMP/examples.path) == JWebMP/examples ]]; then
+    candidate=$(git -C "$parent" rev-parse HEAD)
+    if [[ $(git -C "$parent" rev-parse HEAD:JWebMP/examples) != "$(git -C "$root" rev-parse HEAD)" ]]; then
+        echo "Examples checkout differs from the DevelopmentSuite gitlink" >&2
+        exit 1
+    fi
+    candidate_url=$parent
+else
+    parent=
+fi
 suite="$scratch/candidate"
 main_class=com.jwebmp.examples.smoke.RenderFixture
 settings="$root/tools/central-settings.xml"
@@ -41,6 +52,16 @@ submodules=(
     JWebMP/plugins/{tsclient,weather-icons,angular,angular-forms,angular-graphql,angular-material}
     GuicedEE/rabbitmq JWebMP/rabbitcomms GuicedEE/web GuicedEE/representations JWebMP/bom JWebMP/parent JWebMP/client JWebMP/testlib JWebMP/core JWebMP/vertx
 )
+mode=${2:-reactor}
+case "$mode" in
+    reactor) ;;
+    community)
+        while read -r module revision; do
+            [[ $module == JWebMP/plugins/weather-icons ]] || submodules+=("$module")
+        done < "$root/tools/community-pins.txt"
+        ;;
+    *) echo "Expected reactor or community" >&2; exit 2 ;;
+esac
 maven=("$root/mvnw" -B -ntp -s "$settings" -is "$settings" "-Dmaven.repo.local=$scratch/maven")
 
 {
@@ -67,12 +88,30 @@ maven=("$root/mvnw" -B -ntp -s "$settings" -is "$settings" "-Dmaven.repo.local=$
         printf 'The dependency submodules must match the pinned candidate.\n' >&2
         exit 1
     fi
+    use_revision() {
+        local module=$1 revision=$2
+        if [[ -n $parent ]]; then
+            # Acceptance always builds the revision recorded by the superproject.
+            git -C "$suite/$module" merge-base --is-ancestor "$revision" HEAD || {
+                echo "The $module gitlink does not include $revision" >&2
+                return 1
+            }
+        elif [[ $(git -C "$suite/$module" rev-parse HEAD) != "$revision" ]]; then
+            run git -C "$suite/$module" fetch --depth=1 origin "$revision"
+            run git -C "$suite/$module" checkout --detach "$revision"
+        fi
+    }
     for module in vertx rabbitcomms; do
         revision=$(<"$root/tools/$module-candidate.txt")
-        run git -C "$suite/JWebMP/$module" fetch --depth=1 origin "$revision"
-        run git -C "$suite/JWebMP/$module" checkout --detach "$revision"
+        use_revision "JWebMP/$module" "$revision"
         git -C "$suite/JWebMP/$module" rev-parse HEAD > "$evidence/jwebmp-$module.txt"
     done
+    if [[ $mode == community ]]; then
+        while read -r module revision; do
+            use_revision "$module" "$revision"
+            printf '%s %s\n' "$module" "$(git -C "$suite/$module" rev-parse HEAD)"
+        done < "$root/tools/community-pins.txt" | tee "$evidence/community-sources.log"
+    fi
     fixture_revision=8f1435221b9abd3792027f28fa60eee371af850e
     git -C "$suite" show "$fixture_revision:tools/native-fixtures/fixture.py" > "$scratch/fixture.py"
 } 2>&1 | tee "$evidence/candidate-sources.log"
@@ -83,11 +122,44 @@ maven=("$root/mvnw" -B -ntp -s "$settings" -is "$settings" "-Dmaven.repo.local=$
     dependencies=(-Dmaven.test.skip=true -Dmaven.javadoc.skip=true -Dgpg.skip=true -Dspotless.skip=true)
     run "${maven[@]}" "${dependencies[@]}" -f GuicedEE/services/Maven/flatten-maven-plugin/pom.xml install
     run "${maven[@]}" "${dependencies[@]}" -Pguicedee-boms,jwebmp-boms install
+    if [[ $mode == community ]]; then
+        modules=(GuicedEE/native-image)
+        while read -r module revision; do
+            modules+=("$module")
+            if ! grep -Fq "<subproject>$module</subproject>" .jwebmp-examples-dependencies.xml; then
+                sed -i "\|</subprojects>|i\        <subproject>$module</subproject>" .jwebmp-examples-dependencies.xml
+            fi
+        done < "$root/tools/community-pins.txt"
+        projects=$(IFS=,; echo "${modules[*]}")
+        run "${maven[@]}" "${dependencies[@]}" -f .jwebmp-examples-dependencies.xml -pl "$projects" -am -T 4 install
+        exit
+    fi
+    while read -r artifact snapshot jar_sha pom_sha; do
+        prefix="https://maven.guiced.net/snapshots/com/jwebmp/plugins/$artifact/2.0.3-SNAPSHOT/$artifact-$snapshot"
+        run curl --fail --silent --show-error --location "$prefix.jar" --output "$scratch/$artifact.jar"
+        run curl --fail --silent --show-error --location "$prefix.pom" --output "$scratch/$artifact.pom"
+        printf '%s  %s\n' "$jar_sha" "$scratch/$artifact.jar" "$pom_sha" "$scratch/$artifact.pom" | sha256sum --check
+        run "${maven[@]}" -N org.apache.maven.plugins:maven-install-plugin:3.1.4:install-file \
+            "-Dfile=$scratch/$artifact.jar" "-DpomFile=$scratch/$artifact.pom"
+    done < "$root/tools/generator-snapshots.txt"
     run "${maven[@]}" "${dependencies[@]}" -f .jwebmp-examples-dependencies.xml -pl JWebMP/plugins/angular-maven-plugin,JWebMP/plugins/angular-forms,JWebMP/plugins/angular-graphql,JWebMP/plugins/angular-material,GuicedEE/native-image -am -T 4 install
     for module in GuicedEE/services/Libraries/rabbitmq-client GuicedEE/services/Vert.x/vertx-rabbitmq GuicedEE/rabbitmq JWebMP/rabbitcomms; do
         run "${maven[@]}" "${dependencies[@]}" "-Dmaven.reactor.outputRepository=$scratch/outputs/${module##*/}" -f "$module/pom.xml" install
     done
 ) 2>&1 | tee "$evidence/candidate-build.log"
+
+if [[ $mode == community ]]; then
+    (
+        cd "$root"
+        HTTP_ENABLED=false HTTPS_ENABLED=false run "${maven[@]}" -Pcommunity-showcase -pl community-showcase -am clean package
+        run "${maven[@]}" -Pcommunity-showcase -pl community-showcase dependency:tree
+        cd core-vertx/browser
+        run npm ci --ignore-scripts --no-fund --no-audit
+        run ./node_modules/.bin/playwright install chromium --only-shell
+        run "$root/tools/build-showcase.sh" "$evidence/showcase"
+    ) 2>&1 | tee "$evidence/showcase.log"
+    exit
+fi
 
 (
     cd "$root"

@@ -1,0 +1,8 @@
+{
+    "componentClass": "com.jwebmp.core.base.html.DivSimple",
+    "attributes": {"id": "product-card", "data-sku": "notebook"},
+    "children": [
+        {"componentClass": "com.jwebmp.core.base.html.Paragraph", "text": "Field notebook"},
+        {"componentClass": "com.jwebmp.core.base.html.Paragraph", "text": "48 numbered pages"}
+    ]
+}

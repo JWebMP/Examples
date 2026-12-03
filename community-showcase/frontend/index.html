@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Community data examples</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="jquery.jqplot.min.css"><link rel="stylesheet" href="data.css">
+<style>
+body{font:16px/1.5 system-ui,sans-serif;max-width:64rem;margin:auto;padding:2rem;color:#17233b}
+section{margin:2rem 0}h2{font-size:1.35rem}button,input{font:inherit}output{display:block}
+#grid{height:190px}#bars,#revenue{height:320px;position:relative;overflow:hidden} iframe{border:0;width:100%;height:250px}#calendar{max-width:620px}
+</style></head><body><h1>Community data examples</h1><nav><a href="gallery.html">Public component gallery</a></nav>
+<section><h2>Orders</h2><label>Filter orders <input id="filter"></label><div id="grid"></div></section>
+<section><h2>Revenue by item</h2><div id="bars"></div><button id="toggle-bars">Hide units</button></section>
+<section><h2>Stock calendar</h2><div id="calendar"></div><output id="selected"></output></section>
+<section><h2>Sales</h2><canvas id="sales" width="500" height="200"></canvas><button id="toggle-sales">Hide sales</button></section>
+<section><h2>Traffic</h2><iframe title="Traffic series" src="traffic.html"></iframe></section>
+<section><h2>Order sizes</h2><svg id="sizes" width="260" height="100" aria-label="Order sizes"></svg></section>
+<section><h2>Usage</h2><div id="usage"></div></section>
+<section><h2>Daily revenue</h2><div id="revenue"></div><output id="point"></output></section>
+<script src="jquery.min.js"></script><script src="jquery.jqplot.min.js"></script><script src="jqplot.highlighter.js"></script>
+<script src="d3.min.js"></script><script type="module" src="data.js"></script></body></html>
