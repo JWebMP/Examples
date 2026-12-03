@@ -1,4 +1,5 @@
 import {marked} from 'marked';
+import DOMPurify from 'dompurify';
 import Prism from 'prismjs';
 import skycons from 'skycons';
 import '@awesome.me/webawesome/dist/components/button/button.js';
@@ -31,12 +32,17 @@ const weather = new (skycons(window))({color: '#284a66'});
 weather.add('weather-canvas', model.condition);
 weather.play();
 at('first').innerHTML = model.firstInput;
+JoelPurra.PlusAsTab.setOptions({key: [13, 107]});
 at('pretty').innerHTML = model.pretty;
 at('pretty').querySelector('pre').classList.add('prettyprint', 'lang-java');
 PR.prettyPrint();
 at('prism').innerHTML = model.prism;
 Prism.highlightAllUnder(at('prism'));
-at('help').innerHTML = marked.parse(model.markdown);
+at('help').innerHTML = DOMPurify.sanitize(marked.parse(model.markdown), {
+    ALLOWED_TAGS: ['h2', 'p', 'a', 'strong', 'em'],
+    ALLOWED_ATTR: ['href'],
+    ALLOWED_URI_REGEXP: /^#[a-z0-9_-]+$/i
+});
 at('dialog-example').innerHTML = model.dialogButton + model.dialog;
 at('open-details').onclick = () => at('details').open = true;
 toastr.options = model.notification;
@@ -55,3 +61,8 @@ const identity = await fetch('identity', {method: 'POST', headers: {'Content-Typ
 if (!identity.ok) throw new Error('Identity endpoint returned ' + identity.status);
 const {device, tab} = await identity.json();
 at('identity').value = device + ' / ' + tab;
+
+at('reset-device').onclick = () => {
+    localStorage.removeItem('gallery-device');
+    location.reload();
+};

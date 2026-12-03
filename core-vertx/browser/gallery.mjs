@@ -26,9 +26,41 @@ try {
     assert.notEqual(tab, otherTab);
     assert.match(device, /^[a-f0-9-]{36}$/); assert.match(otherTab, /^[a-f0-9-]{36}$/);
     await second.close();
+    const isolated = await browser.newContext();
+    try {
+        const fresh = await isolated.newPage();
+        await fresh.goto(url);
+        await fresh.waitForFunction(() => document.querySelector('#identity').value.includes(' / '));
+        const [freshDevice, freshTab] = (await fresh.locator('#identity').innerText()).split(' / ');
+        assert.notEqual(freshDevice, device);
+        assert.notEqual(freshTab, tab);
+    } finally {
+        await isolated.close();
+    }
+    await page.getByRole('button', {name: 'Reset device identifier'}).click();
+    await page.waitForFunction(previous => {
+        const ids = document.querySelector('#identity')?.value.split(' / ');
+        return ids?.length === 2 && ids[0] !== previous;
+    }, device);
+    const [resetDevice, sameTab] = (await page.locator('#identity').innerText()).split(' / ');
+    assert.match(resetDevice, /^[a-f0-9-]{36}$/);
+    assert.equal(sameTab, tab);
     assert.equal((await page.request.post(base + '/showcase/identity', {data: {device:'invalid',tab}})).status(), 400);
     console.log('Named Guice providers returned the stored device and tab IDs across reload and a separate tab.');
 
+    const columns = page.locator('#order-summary > section');
+    for (const [width, sideBySide] of [[390, false], [1024, true]]) {
+        await page.setViewportSize({width, height: 800});
+        const [first, next] = await columns.evaluateAll(sections =>
+            sections.map(section => section.getBoundingClientRect().toJSON()));
+        if (sideBySide) {
+            assert.equal(first.top, next.top);
+            assert.ok(next.left >= first.right - 1);
+        } else {
+            assert.equal(first.left, next.left);
+            assert.ok(next.top >= first.bottom);
+        }
+    }
     await page.getByRole('button',{name:'Order actions'}).click();
     await page.getByRole('button',{name:'Pack notebook'}).click();
     assert.equal(await page.locator('#packed').innerText(),'Notebook packed');
@@ -41,7 +73,12 @@ try {
     await page.getByRole('searchbox').fill('Notebook');
     await page.waitForFunction(()=>document.querySelectorAll('#stock tbody tr').length === 1);
     assert.deepEqual(await page.locator('#stock tbody tr td:first-child').allTextContents(), ['Notebook']);
-    await page.getByText('Dispatch',{exact:true}).click();
+    const prepare = page.getByRole('tab', {name: 'Prepare'});
+    const dispatch = page.getByRole('tab', {name: 'Dispatch'});
+    await prepare.focus();
+    await page.keyboard.press('ArrowDown');
+    assert.equal(await dispatch.evaluate(el => el === document.activeElement), true);
+    await page.keyboard.press('Enter');
     await page.getByText('Label the parcel').waitFor({state:'visible'});
     await page.getByText('Count the pages').waitFor({state:'hidden'});
     await page.getByText('Flag for review').click();
@@ -53,11 +90,16 @@ try {
     assert.equal(await page.locator('#price').innerText(),'12.345,67');
     await page.getByRole('heading',{name:'Packing guide'}).waitFor();
     assert.equal(await page.getByRole('link',{name:'order details'}).getAttribute('href'),'#orders');
+    assert.match(await page.locator('#help').innerText(), /Supplier note/);
+    assert.equal(await page.locator('#help small').count(), 0);
+    assert.equal(await page.getByText('external reference', {exact: true}).getAttribute('href'), null);
     await page.locator('#pretty .kwd').waitFor();
     await page.locator('#prism .token.keyword').waitFor();
-    await page.getByLabel('First code').focus();
-    await page.keyboard.press('NumpadAdd');
-    assert.equal(await page.locator('#second').evaluate(e=>e === document.activeElement),true);
+    for (const key of ['Enter', 'NumpadAdd']) {
+        await page.getByLabel('First code').focus();
+        await page.keyboard.press(key);
+        assert.equal(await page.locator('#second').evaluate(el => el === document.activeElement), true, key);
+    }
 
     await page.evaluate(()=>document.fonts.ready);
     for (const selector of ['.fa-utensils','.glyphicon-home','.material-icons','.mdi-home','.ti-home','.wi-day-sunny']) {
@@ -82,6 +124,7 @@ try {
     await dialog.waitFor(); await page.keyboard.press('Escape'); await dialog.waitFor({state:'hidden'});
     await page.getByText('Notify packer').click();
     await page.getByText('Notebook ready to pack').waitFor();
+    assert.equal(await page.locator('.toast').getAttribute('aria-live'), 'polite');
     await page.locator('.toast-close-button').click(); await page.locator('.toast').waitFor({state:'hidden'});
     const wave = page.locator('#wave');
     await wave.hover(); await page.mouse.down(); await wave.locator('.waves-ripple').waitFor();

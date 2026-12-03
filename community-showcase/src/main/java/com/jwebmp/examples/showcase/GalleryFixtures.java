@@ -41,7 +41,13 @@ final class GalleryFixtures {
                 .put("notification", new JsonObject(new ToastrOptions<>().setCloseButton(true).setTimeOut(0).toJson()))
                 .put("firstInput", first.toTinyString()).put("pretty", pretty.toTinyString())
                 .put("prism", new PrismCodeBlock<>("const units = 12;", PrismLanguage.JavaScript).toTinyString())
-                .put("markdown", new Markdown<>("## Packing guide\n\nRead the [order details](#orders).").getMarkdownContent())
+                .put("markdown", new Markdown<>("""
+                        ## Packing guide
+
+                        Read the [order details](#orders).
+
+                        <small>Supplier note</small> with an [external reference](https://example.org/packing).
+                        """).getMarkdownContent())
                 .put("sky", sky.toTinyString()).put("condition", sky.getIcon().toString())
                 .put("freeIcon", FontAwesomeIcons.utensils.toString())
                 .put("glyph", new Glyphicon<>(Glyphicons.home).toTinyString())
