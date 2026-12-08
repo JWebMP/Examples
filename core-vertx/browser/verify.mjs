@@ -28,15 +28,24 @@ try {
     }
     assert.equal(greetings.size, 2);
     assert.equal((await page.request.get(base + '/hello-unknown')).status(), 404);
+    const invalid = {componentId: 'greeting', parameters: {correlation: 'x'.repeat(65)}};
+    const rejection = await page.evaluate(event => new Promise(resolve => {
+        const socket = new WebSocket(new URL('/events', location.href.replace(/^http/, 'ws')));
+        socket.addEventListener('open', () => socket.send(JSON.stringify(event)));
+        socket.addEventListener('close', ({code, reason}) => resolve({code, reason}));
+    }), invalid);
+    assert.deepEqual(rejection, {code: 1008, reason: 'Invalid greeting event'});
     await page.close();
-    assert.equal(exchanges.length, 2);
-    for (const {sent, received} of exchanges) {
+    assert.equal(exchanges.length, 3);
+    for (const {sent, received} of exchanges.slice(0, 2)) {
         assert.equal(sent.length, 1);
         assert.equal(sent[0].componentId, 'greeting');
         assert.deepEqual(received, ['Hello ' + sent[0].parameters.correlation]);
     }
+    assert.deepEqual(exchanges[2], {sent: [invalid], received: []});
     assert.deepEqual(errors, []);
-
+    console.log('Core Vert.x contract: 2 page loads, 2 bundled asset loads, 2 correlated WebSocket replies, '
+        + '1 HTTP 404, 1 WebSocket policy rejection, 0 page errors.');
 } finally {
     await browser.close();
 }

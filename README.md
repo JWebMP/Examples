@@ -33,17 +33,21 @@ DevelopmentSuite tracks this repository at `JWebMP/examples`. Use `git submodule
 
 ## Core and Vert.x
 
-The `core-vertx` app serves an annotated JWebMP page at `/hello`. Its packaged JavaScript opens a WebSocket and sends an `AjaxCall` with a correlation ID. The injected JWebMP Vert.x bridge publishes the reply to a group unique to that connection. Reloading the page opens a fresh connection.
+The `core-vertx` app is the shared loopback fixture for [JWebMP plugin ports](https://github.com/GuicedEE/DevelopmentSuite/issues/75). `HelloApplication.main` boots Guiced SPI discovery and the JWebMP Vert.x connector; the connector hosts the annotated page at `/hello`, and the app serves `/assets/hello.js` from the JAR. That script sends an `AjaxCall`-shaped event over the app's `/events` WebSocket. The injected JWebMP bridge publishes a reply to a connection-specific group, and the script renders the correlated greeting in the browser. The greeting handler is a local stub: it exercises the bridge without an external broker, backend, CDN, or licensed assets. It does not verify the connector's `/jwajax` handler or a production STOMP client.
 
-The clean verifier above also requires Python 3, Node 22 or newer, npm and the Playwright Chromium system libraries. It checks out the [Vert.x page routing fix](https://github.com/JWebMP/VertX/pull/1) at the exact revision in `tools/vertx-candidate.txt` on top of the DevSuite candidate. It builds the dependencies and both examples, installs the locked browser harness, and runs the same page, asset, socket frame, reconnection, unknown-route and shutdown checks against three launchers. JVM tracing of the exercised journey supplies GraalVM reachability metadata. The native binary and the fully application-linked archive are in the evidence directory under `hello/`.
+Use this pattern for plugin ports: launch the actual app entry point with `tools/verify-web-app.py`, open the hosted plugin page in Chromium, assert a packaged asset response, and exercise the plugin's action to an observable result. For ports that need an upstream HTTP or WebSocket service, use a deterministic loopback stub for the plugin's expected protocol and keep any untested external service or restricted asset explicit in the port ticket. The hello check covers two page and asset loads, two distinct correlated replies, an unknown HTTP route (404), and an oversized WebSocket event (close 1008 with no reply). The runner also verifies Guiced shutdown and release of the ephemeral listener.
 
-With the candidate dependencies installed, the shorter verification command is:
+The clean verifier uses the [Vert.x page routing fix](https://github.com/JWebMP/VertX/pull/1) recorded in `tools/vertx-candidate.txt` (or the enclosing DevelopmentSuite gitlinks). With those Maven dependencies installed, run the focused classpath check from this directory using JDK 25, Python 3, Node 22 or newer, npm and the Playwright Chromium system libraries:
 
 ```sh
-./mvnw -pl core-vertx -am clean package
-(cd core-vertx/browser && npm ci && npx playwright install chromium --only-shell)
-tools/build-core-vertx.sh "$(mktemp -d)"
+./mvnw -B -ntp -pl core-vertx -am clean package
+(cd core-vertx/browser && npm ci --ignore-scripts --no-fund --no-audit && ./node_modules/.bin/playwright install chromium --only-shell)
+evidence=$(mktemp -d)
+python3 tools/verify-web-app.py core-vertx/browser/verify.mjs "$evidence/jvm.log" \
+    java -cp "$PWD/core-vertx/target/core-vertx.jar:$PWD/core-vertx/target/lib/*" com.jwebmp.examples.hello.HelloApplication
 ```
+
+Classpath verification does not imply native or JPMS compatibility. To run the same check against all three launchers, set `JAVA_HOME` to the workflow's GraalVM JDK 25 with Native Image, a C toolchain and zlib development headers, and run `tools/build-core-vertx.sh "$evidence"`. It traces the JVM journey for native reachability metadata, builds and runs the native executable, then links and runs a JPMS launcher using `JAVA_HOME/jmods` and the packaged runtime modules. The script saves logs and artifact hashes.
 
 To open the app manually, run the following command and visit `http://127.0.0.1:8080/hello`.
 
