@@ -50,7 +50,6 @@
         <dependency><groupId>com.jwebmp.plugins</groupId><artifactId>prism</artifactId><scope>provided</scope></dependency>
         <dependency><groupId>com.jwebmp.plugins</groupId><artifactId>sessionstorage</artifactId></dependency>
         <dependency><groupId>com.jwebmp.plugins</groupId><artifactId>skycons</artifactId><scope>provided</scope></dependency>
-        <dependency><groupId>com.jwebmp.plugins</groupId><artifactId>themify-icons</artifactId><scope>provided</scope></dependency>
         <dependency><groupId>com.jwebmp.plugins</groupId><artifactId>toastr</artifactId><scope>provided</scope></dependency>
         <dependency><groupId>com.jwebmp.plugins</groupId><artifactId>waveseffect</artifactId><scope>provided</scope></dependency>
         <dependency><groupId>com.jwebmp.plugins</groupId><artifactId>waypoints</artifactId><scope>provided</scope></dependency>

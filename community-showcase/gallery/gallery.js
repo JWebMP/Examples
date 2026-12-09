@@ -26,7 +26,7 @@ function showPrice() { at('price').value = Globalize(at('locale').value).formatN
 at('locale').onchange = showPrice;
 showPrice();
 at('icons').innerHTML = '<i class="fa-solid ' + model.freeIcon + '"></i>' +
-    model.glyph + model.material + model.mdi + model.themify + model.weather;
+    model.glyph + model.material + model.mdi + model.weather;
 at('sky').innerHTML = model.sky;
 const weather = new (skycons(window))({color: '#284a66'});
 weather.add('weather-canvas', model.condition);

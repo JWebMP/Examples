@@ -4,7 +4,7 @@
   "type": "module",
   "dependencies": {
     "@awesome.me/webawesome": "^3.0.0", "@fortawesome/fontawesome-free": "^7.0.0",
-    "@line-ui/themify-icons": "1.0.0-alpha.0", "@mdi/font": "^7.4.47",
+    "@mdi/font": "^7.4.47",
     "@popperjs/core": "^2.11.8", "bootstrap": "^5.3.8", "cldr-core": "^48.0.0",
     "cldr-numbers-full": "^48.0.0", "code-prettify": "^0.1.0",
     "datatables.net": "^2.3.8", "datatables.net-dt": "^2.3.8", "dompurify": "3.5.1", "easing": "^1.2.1",

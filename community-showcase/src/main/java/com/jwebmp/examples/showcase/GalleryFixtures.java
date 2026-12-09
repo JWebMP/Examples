@@ -15,7 +15,6 @@ import com.jwebmp.plugins.materialicons.*;
 import com.jwebmp.plugins.plusastab.*;
 import com.jwebmp.plugins.prism.*;
 import com.jwebmp.plugins.skycons.*;
-import com.jwebmp.plugins.themify.icons.*;
 import com.jwebmp.plugins.toastr.ToastrOptions;
 import com.jwebmp.plugins.weathericons.*;
 import com.jwebmp.webawesome.components.button.WaButton;
@@ -53,7 +52,6 @@ final class GalleryFixtures {
                 .put("glyph", new Glyphicon<>(Glyphicons.home).toTinyString())
                 .put("material", new MaterialDesignIcon<>(MaterialDesignIconThemes.Outlined, MaterialDesignIcons.home, MaterialDesignIconSize.$36).toTinyString())
                 .put("mdi", new MDIIcon<>(MDIIcons.home).toTinyString())
-                .put("themify", new ThemifyIcon<>(ThemifyIcons.home).toTinyString())
                 .put("weather", new WeatherIcons<>(WeatherIcon.day_sunny).toTinyString())
                 .put("dialogButton", new WaButton<>("Show notebook details").setID("open-details").toTinyString())
                 .put("dialog", dialog.toTinyString());
@@ -71,7 +69,6 @@ final class GalleryFixtures {
             com.jwebmp.plugins.plusastab.PlusAsTabPageConfigurator.class,
             com.jwebmp.plugins.google.sourceprettify.PrettifyPageConfigurator.class,
             com.jwebmp.plugins.skycons.configurator.SkyconPageConfigurator.class,
-            com.jwebmp.plugins.themify.icons.ThemifyIconsPageConfigurator.class,
             com.jwebmp.plugins.toastr.ToastrPageConfigurator.class,
             com.jwebmp.plugins.waveseffect.WavesEffectPageConfigurator.class,
             com.jwebmp.plugins.waypoints.WayPointsPageConfigurator.class,

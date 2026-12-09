@@ -27,7 +27,6 @@ module com.jwebmp.examples.showcase {
     requires static com.jwebmp.plugins.prism;
     requires com.jwebmp.plugins.security.sessionstorage;
     requires static com.jwebmp.plugins.skycons;
-    requires static com.jwebmp.plugins.themify.icons;
     requires static com.jwebmp.plugins.toastr;
     requires static com.jwebmp.plugins.waveseffect;
     requires static com.jwebmp.plugins.waypoints;
