@@ -4,7 +4,7 @@ import { execFileSync } from 'node:child_process';
 import { chromium } from 'playwright';
 
 const base = process.argv[2];
-execFileSync(process.env.JAVA_HOME + '/bin/java', ['-cp', process.env.CATALOG_CLIENT_CLASSPATH, 'ProductBindingClient', base],
+execFileSync(process.env.JAVA_HOME + '/bin/java', [...(process.env.CATALOG_CLIENT_JAVA_OPTIONS ? JSON.parse(process.env.CATALOG_CLIENT_JAVA_OPTIONS) : ['-cp', process.env.CATALOG_CLIENT_CLASSPATH]), 'ProductBindingClient', base],
     {stdio: 'inherit', timeout: 20000, env: {...process.env, HTTP_ENABLED: 'false', HTTPS_ENABLED: 'false'}});
 const browser = await chromium.launch();
 try {
