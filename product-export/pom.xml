@@ -5,6 +5,13 @@
         <artifactId>jwebmp-examples</artifactId>
         <version>1.0.0-SNAPSHOT</version>
     </parent>
+  <licenses>
+    <license>
+      <name>The Apache Software License, Version 2.0</name>
+      <url>https://www.apache.org/licenses/LICENSE-2.0.txt</url>
+      <distribution>repo</distribution>
+    </license>
+  </licenses>
     <artifactId>product-export</artifactId>
     <dependencies>
         <dependency><groupId>com.jwebmp.plugins</groupId><artifactId>java-generator</artifactId></dependency>
