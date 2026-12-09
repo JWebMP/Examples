@@ -67,7 +67,8 @@ public final class DataFixtures {
         Files.writeString(dir.resolve("data.json"), data.encodePrettily());
         Files.writeString(dir.resolve("plugin-assets.json"), new JsonObject()
                 .put("d3", D3PageConfigurator.class.getAnnotation(NgScript.class).value())
-                .put("jqplot", JQPlotPageConfigurator.class.getAnnotation(NgScript.class).value())
+                .put("jqplot", java.util.Arrays.stream(JQPlotPageConfigurator.class.getAnnotationsByType(NgScript.class))
+                        .min(java.util.Comparator.comparingInt(NgScript::sortOrder)).orElseThrow().value())
                 .put("jqplotStyle", JQPlotPageConfigurator.class.getAnnotation(NgStyleSheet.class).value()).encode());
     }
 }
