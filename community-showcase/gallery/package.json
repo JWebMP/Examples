@@ -7,11 +7,11 @@
     "@mdi/font": "^7.4.47",
     "@popperjs/core": "^2.11.8", "bootstrap": "^5.3.8", "cldr-core": "^48.0.0",
     "cldr-numbers-full": "^48.0.0", "code-prettify": "^0.1.0",
-    "datatables.net": "^2.3.8", "datatables.net-dt": "^2.3.8", "dompurify": "3.5.1", "easing": "^1.2.1",
+    "datatables.net": "^2.3.8", "datatables.net-dt": "^2.3.8", "dompurify": "3.5.1", "jquery.easing": "1.4.1",
     "globalize": "^1.7.0", "glyphicons-only-bootstrap": "^1.0.1", "jquery": "^4.0.0",
     "jquery-migrate": "^4.0.2", "jquery-ui": "^1.14.2", "jquery-emulatetab": "^0.2.9",
     "marked": "^17.0.0", "material-icons": "^1.13.12", "node-waves": "^0.7.6",
-    "plusastab": "^0.2.2", "prismjs": "^1.30.0", "skycons": "^1.0.0", "toastr": "^2.1.4",
+    "plusastab": "^0.2.2", "prismjs": "^1.30.0", "@foxythemes/skycons": "1.0.0", "toastr": "^2.1.4",
     "waypoints": "^4.0.1", "weathericons": "^2.1.0"
   }
 }

@@ -6,7 +6,7 @@ import {basename, join} from 'node:path';
 const out = '../target/classes/showcase';
 const plugins = JSON.parse(await readFile(join(out, 'plugin-assets.json'), 'utf8'));
 for (const path of [plugins.d3, plugins.jqplot, plugins.jqplotStyle,
-        'node_modules/jquery/dist/jquery.min.js', 'node_modules/jqplot/jqplot.highlighter.js']) {
+        'node_modules/jquery/dist/jquery.min.js', 'node_modules/updated-jqplot/dist/plugins/jqplot.highlighter.js']) {
     await copyFile(path, join(out, basename(path)));
 }
 await build({entryPoints: ['data.js'], outfile: join(out, 'data.js'), bundle: true, minify: true,

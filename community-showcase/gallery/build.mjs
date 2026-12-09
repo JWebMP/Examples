@@ -13,7 +13,7 @@ export async function buildGallery(build, destination) {
     const declared = (name, kind) => manifest[name + 'PageConfigurator'][kind].map(vendor);
     const scripts = [
         ...declared('JQuery', 'scripts'), ...declared('JQUI', 'scripts'), ...declared('JQEasing', 'scripts'),
-        ...declared('PlusAsTab', 'scripts'), ...declared('Prettify', 'scripts'), ...declared('Toastr', 'scripts'),
+        ...declared('PlusAsTab', 'scripts'), ...declared('Skycon', 'scripts'), ...declared('Prettify', 'scripts'), ...declared('Toastr', 'scripts'),
         ...declared('WavesEffect', 'scripts'), ...declared('WayPoints', 'scripts'),
         ...['@popperjs/core/dist/umd/popper.js', 'bootstrap/dist/js/bootstrap.js', 'datatables.net/js/dataTables.js',
             'cldrjs/dist/cldr.js', 'cldrjs/dist/cldr/event.js', 'cldrjs/dist/cldr/supplemental.js',

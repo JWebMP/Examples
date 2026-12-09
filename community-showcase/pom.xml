@@ -65,8 +65,9 @@
                 <executions>
                     <execution><id>generate-data-fixtures</id><phase>process-classes</phase><goals><goal>exec</goal></goals>
                         <configuration><executable>${java.home}/bin/java</executable><classpathScope>compile</classpathScope>
-                            <arguments><argument>-cp</argument><classpath/>
-                                <argument>com.jwebmp.examples.showcase.DataFixtures</argument>
+                            <arguments><argument>--module-path</argument><modulepath/>
+                                <argument>--add-modules</argument><argument>ALL-MODULE-PATH</argument>
+                                <argument>-m</argument><argument>com.jwebmp.examples.showcase/com.jwebmp.examples.showcase.DataFixtures</argument>
                                 <argument>${project.build.outputDirectory}/showcase</argument>
                             </arguments>
                         </configuration>

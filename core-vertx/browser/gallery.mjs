@@ -102,16 +102,16 @@ try {
     }
 
     await page.evaluate(()=>document.fonts.ready);
-    for (const selector of ['.fa-utensils','.glyphicon-home','.material-icons','.mdi-home','.wi-day-sunny']) {
+    for (const selector of ['.fa-utensils','.glyphicon-home','.material-icons-outlined','.mdi-home','.wi-day-sunny']) {
         const glyph = page.locator('#icons ' + selector);
         const state = await glyph.evaluate(async el => {
-            const style = getComputedStyle(el, el.classList.contains('material-icons') ? null : '::before');
+            const style = getComputedStyle(el, el.classList.contains('material-icons-outlined') ? null : '::before');
             const text = el.textContent || style.content.split(' / ')[0].replaceAll('"','');
             const faces = await document.fonts.load(style.fontWeight + ' 24px ' + style.fontFamily, text);
             return [style.fontFamily, style.content, faces.some(face=>face.status === 'loaded'), el.getBoundingClientRect().width];
         });
         assert.ok(state[2] && state[3]>0, selector + ': ' + state);
-        if(selector === '.material-icons') assert.equal(state[0].replaceAll('"',''), 'Material Icons Outlined');
+        if(selector === '.material-icons-outlined') assert.equal(state[0].replaceAll('"',''), 'Material Icons Outlined');
         else assert.ok(!['none','normal','""'].includes(state[1]), selector);
     }
     assert.ok(fontLoads.filter(x=>x[0]===200).length >= 5);

@@ -1,7 +1,6 @@
 import {marked} from 'marked';
 import DOMPurify from 'dompurify';
 import Prism from 'prismjs';
-import skycons from 'skycons';
 import '@awesome.me/webawesome/dist/components/button/button.js';
 import '@awesome.me/webawesome/dist/components/dialog/dialog.js';
 import likely from 'cldr-core/supplemental/likelySubtags.json';
@@ -18,8 +17,8 @@ window.jQuery('#stock').DataTable(model.table);
 window.jQuery('#accordion').accordion();
 window.jQuery('#flag').on('click', event => window.jQuery(event.target).toggleClass('packed'));
 at('move').onclick = () => {
-    const motion = Easing.event(12, 'quadratic', {duration: 240});
-    motion.on('data', time => { at('parcel').style.transform = 'translateX(' + 100 * time + 'px)'; });
+    window.jQuery({time: 0}).animate({time: 1}, {duration: 240, easing: 'easeInOutQuad',
+        step: time => { at('parcel').style.transform = 'translateX(' + 100 * time + 'px)'; }});
 };
 Globalize.load(likely, numbering, en, de);
 function showPrice() { at('price').value = Globalize(at('locale').value).formatNumber(12345.67); }
@@ -28,7 +27,7 @@ showPrice();
 at('icons').innerHTML = '<i class="fa-solid ' + model.freeIcon + '"></i>' +
     model.glyph + model.material + model.mdi + model.weather;
 at('sky').innerHTML = model.sky;
-const weather = new (skycons(window))({color: '#284a66'});
+const weather = new window.Skycons({color: '#284a66'});
 weather.add('weather-canvas', model.condition);
 weather.play();
 at('first').innerHTML = model.firstInput;
