@@ -1,6 +1,5 @@
 JWebMP/plugins/agcharts 23b87bdfd16cc85cd0f30d1aadd39baa56c5685b
 JWebMP/plugins/aggrid bafa912e4eff2f5e13b54f1ea1149d31ace0bb93
-JWebMP/plugins/c3 53bcc3496bc388c32333e03a412377501441dc78
 JWebMP/plugins/chartjs d71d98fe5b39f95480c127f707fd788d5e698805
 JWebMP/plugins/d3 1d683892684960de2fd67ab0f74387d28d505477
 JWebMP/plugins/easy-pie-chart 27287a4e864a5554785adef046e495e2c3b1c19d

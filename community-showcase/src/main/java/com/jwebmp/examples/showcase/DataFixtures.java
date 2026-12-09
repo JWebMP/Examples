@@ -6,8 +6,6 @@ import com.jwebmp.plugins.agcharts.options.AgChartOptions;
 import com.jwebmp.plugins.agcharts.options.series.AgBarSeriesOptions;
 import com.jwebmp.plugins.aggrid.options.AgGridColumnDef;
 import com.jwebmp.plugins.aggrid.options.AgGridOptions;
-import com.jwebmp.plugins.c3.C3;
-import com.jwebmp.plugins.c3.options.data.C3GraphTypeOptions;
 import com.jwebmp.plugins.d3.D3PageConfigurator;
 import com.jwebmp.plugins.easypiechart.EasyPieChart;
 import com.jwebmp.plugins.fullcalendar.options.FullCalendarEvent;
@@ -49,8 +47,6 @@ public final class DataFixtures {
                 .setStart(LocalDateTime.of(2026, 12, 3, 10, 0));
         var sales = new BarChart(BarChart.data().setLabels("Notebook", "Pencil")
                 .addDataset(new BarDataset().setLabel("Units sold").setData(12, 8)));
-        var traffic = new C3();
-        traffic.getOptions().getData().setType(C3GraphTypeOptions.Line);
         var gauge = new EasyPieChart(65);
         gauge.setID("gauge");
         gauge.setText("65%");
@@ -61,7 +57,6 @@ public final class DataFixtures {
                 grid.getColumnDefs().stream().map(column -> new JsonObject(column.toJson())).toList());
         var data = new JsonObject().put("grid", gridModel).put("bars", new JsonObject(bars.toJson()))
                 .put("event", new JsonObject(calendar.toJson())).put("sales", new JsonObject(sales.toJson()))
-                .put("traffic", new JsonObject(traffic.getOptions().toJson()))
                 .put("gauge", gauge.toTinyString()).put("revenue", new JsonObject(revenue.getOptions().toJson()))
                 .put("points", new JsonArray(revenue.getDataPointRender().toString()));
         Files.writeString(dir.resolve("data.json"), data.encodePrettily());

@@ -29,7 +29,6 @@
         <dependency><groupId>com.jwebmp.plugins</groupId><artifactId>aggrid</artifactId><scope>provided</scope></dependency>
         <dependency><groupId>com.jwebmp.plugins</groupId><artifactId>full-calendar</artifactId><scope>provided</scope></dependency>
         <dependency><groupId>com.jwebmp.plugins</groupId><artifactId>chartjs</artifactId><scope>provided</scope></dependency>
-        <dependency><groupId>com.jwebmp.plugins</groupId><artifactId>c3</artifactId><scope>provided</scope></dependency>
         <dependency><groupId>com.jwebmp.plugins</groupId><artifactId>d3</artifactId><scope>provided</scope></dependency>
         <dependency><groupId>com.jwebmp.plugins</groupId><artifactId>easy-pie-chart</artifactId><scope>provided</scope></dependency>
         <dependency><groupId>com.jwebmp.plugins</groupId><artifactId>jqplot</artifactId><scope>provided</scope></dependency>

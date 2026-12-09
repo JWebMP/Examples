@@ -6,7 +6,6 @@ module com.jwebmp.examples.showcase {
     requires static com.jwebmp.plugins.fullcalendar;
     requires static com.jwebmp.plugins.graphing.chartjs;
     requires static com.jwebmp.plugins.d3;
-    requires static com.jwebmp.plugins.c3;
     requires static com.jwebmp.plugins.easypiechart;
     requires static com.jwebmp.plugins.jqplot;
     requires static com.jwebmp.core.base.angular.client;

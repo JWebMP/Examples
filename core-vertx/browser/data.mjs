@@ -28,8 +28,6 @@ try {
     await page.getByRole('button', {name: 'Hide sales'}).click();
     await page.getByRole('button', {name: 'Show sales'}).waitFor();
     assert.notDeepEqual(await page.locator('#sales').screenshot(), sales);
-    await page.frameLocator('iframe').locator('.c3-legend-item-Visitors').click();
-    await page.frameLocator('iframe').locator('.c3-legend-item-Visitors.c3-legend-item-hidden').waitFor();
     assert.deepEqual(await page.locator('#sizes rect title').allTextContents(), ['Notebook: 12', 'Pencil: 8', 'Ruler: 4']);
     assert.equal(await page.locator('#gauge').innerText(), '65%');
     await page.locator('#gauge canvas').waitFor();
@@ -47,7 +45,7 @@ try {
     await page.getByText('Revenue 12', {exact: true}).waitFor();
     assert.equal((await page.request.get(base + '/showcase/unknown.js')).status(), 404);
     assert.deepEqual(errors, []);
-    console.log('Community grid sort/filter, AG Charts, calendar selection, Chart.js and C3 legends, D3 bars, gauge, and jqPlot point passed.');
+    console.log('Community grid sort/filter, AG Charts, calendar selection, Chart.js, D3 bars, gauge, and jqPlot point passed.');
 } finally {
     await browser.close();
 }
