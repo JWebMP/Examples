@@ -102,7 +102,7 @@ try {
     }
 
     await page.evaluate(()=>document.fonts.ready);
-    for (const selector of ['.fa-utensils','.glyphicon-home','.material-icons','.mdi-home','.ti-home','.wi-day-sunny']) {
+    for (const selector of ['.fa-utensils','.glyphicon-home','.material-icons','.mdi-home','.wi-day-sunny']) {
         const glyph = page.locator('#icons ' + selector);
         const state = await glyph.evaluate(async el => {
             const style = getComputedStyle(el, el.classList.contains('material-icons') ? null : '::before');
@@ -114,7 +114,7 @@ try {
         if(selector === '.material-icons') assert.equal(state[0].replaceAll('"',''), 'Material Icons Outlined');
         else assert.ok(!['none','normal','""'].includes(state[1]), selector);
     }
-    assert.ok(fontLoads.filter(x=>x[0]===200).length >= 6);
+    assert.ok(fontLoads.filter(x=>x[0]===200).length >= 5);
     await page.waitForFunction(()=>{
         const c=document.querySelector('#weather-canvas');
         return c && c.getContext('2d').getImageData(0,0,c.width,c.height).data.some((v,i)=>i%4===3 && v);
@@ -134,7 +134,7 @@ try {
     await page.evaluate(()=>scrollTo(0,0)); await page.locator('#marker').scrollIntoViewIfNeeded();
     assert.equal(await page.locator('#visits').innerText(),'1');
     assert.deepEqual(errors, []);
-    console.log('Public gallery verified Bootstrap, DataTables, easing, six icon fonts, Globalize, jQuery, jQuery UI, Markdown, PlusAsTab, Prettify, Prism, Skycons, Toastr, Waves, Waypoints and the Web Awesome dialog.');
+    console.log('Public gallery verified Bootstrap, DataTables, easing, five icon fonts, Globalize, jQuery, jQuery UI, Markdown, PlusAsTab, Prettify, Prism, Skycons, Toastr, Waves, Waypoints and the Web Awesome dialog.');
 } finally {
     await browser.close();
 }

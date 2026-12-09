@@ -21,7 +21,7 @@ export async function buildGallery(build, destination) {
     ];
     const code = await Promise.all(scripts.map(path => readFile(path, 'utf8')));
     await writeFile(join(out, 'gallery-vendor.js'), code.join('\n;\n'));
-    const css = ['Glyphicons', 'MaterialDesignIcons', 'MaterialIcons', 'ThemifyIcons', 'WeatherIcons', 'JQUI', 'Prettify', 'Toastr']
+    const css = ['Glyphicons', 'MaterialDesignIcons', 'MaterialIcons', 'WeatherIcons', 'JQUI', 'Prettify', 'Toastr']
             .flatMap(name => declared(name, 'styles'))
             .concat(['@fortawesome/fontawesome-free/css/all.min.css', 'bootstrap/dist/css/bootstrap.min.css',
                 'node-waves/dist/waves.min.css', 'prismjs/themes/prism.css',

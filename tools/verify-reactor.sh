@@ -111,7 +111,7 @@ maven=("$root/mvnw" -B -ntp -s "$settings" -is "$settings" "-Dmaven.repo.local=$
         use_revision "JWebMP/$module" "$revision"
         git -C "$suite/JWebMP/$module" rev-parse HEAD > "$evidence/jwebmp-$module.txt"
     done
-    if [[ $mode != reactor ]]; then
+    if [[ -f "$root/tools/$mode-pins.txt" ]]; then
         while read -r module revision; do
             use_revision "$module" "$revision"
             printf '%s %s\n' "$module" "$(git -C "$suite/$module" rev-parse HEAD)"

@@ -1,0 +1,5 @@
+JWebMP/plugins/tsclient 47732e49f02a95dcf80b03b43a0e7253846cf86d
+JWebMP/plugins/angular 131ccfd6f5c9f0b2984383f8019a4e8270a3abe2
+JWebMP/plugins/angular-forms 916920a1ab1e94f5eb8c50ea217bfff624f25124
+JWebMP/plugins/angular-graphql b5b0be42e047eb88d0a093996001eabf7b20d713
+JWebMP/plugins/angular-material e42356740a6caf7a98bb9a6875df2d2edc99fb75
