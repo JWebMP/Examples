@@ -21,7 +21,7 @@
             <artifactId>jwebmp-vertx</artifactId>
         </dependency>
         <dependency>
-            <groupId>guiced.net</groupId>
+            <groupId>com.guicedee</groupId>
             <artifactId>native-image</artifactId>
             <version>${guiced.version}</version>
         </dependency>

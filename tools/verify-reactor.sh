@@ -143,7 +143,7 @@ maven=("$root/mvnw" -B -ntp -s "$settings" -is "$settings" "-Dmaven.repo.local=$
         run "${maven[@]}" "${dependencies[@]}" -f .jwebmp-examples-dependencies.xml -pl "$projects" -am -T 4 install
         if [[ $mode == licensed-data ]]; then
             for module in JWebMP/client JWebMP/plugins/{aggrid-enterprise,agcharts-enterprise,fullcalendar,fullcalendar-pro}; do
-                run "${maven[@]}" -Dguiced.version=2.7.0-SNAPSHOT -Dmaven.javadoc.skip=true -Dgpg.skip=true -f "$module/pom.xml" clean install
+                run "${maven[@]}" -Dguiced.version=2.7.0 -Dmaven.javadoc.skip=true -Dgpg.skip=true -f "$module/pom.xml" clean install
             done
         fi
         exit

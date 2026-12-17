@@ -12,7 +12,7 @@ The seven JWebMP plugins supply build-time Java models, markup or asset declarat
 | #34 | `full-calendar` | `ad0db76d28133bff473abaf4d84464619635ff6a` | Select Stock count and read its event ID. |
 | #38 | `jqplot` | `1ecc92a273ead0b1cee635e23d10bdc8420a1a85` | Hover the first revenue point and read Revenue 12. |
 
-Use the build dependencies and toolchain in the root README, then install each wrapper listed above at its source revision with `mvn -B -ntp -Dguiced.version=2.7.0-SNAPSHOT clean install`. Use the same local Maven repository for the Examples build. The wrapper version is `2.0.3-SNAPSHOT`.
+Use the build dependencies and toolchain in the root README, then install each wrapper listed above at its source revision with `mvn -B -ntp -Dguiced.version=2.7.0 clean install`. Use the same local Maven repository for the Examples build. The wrapper version is `2.0.3-SNAPSHOT`.
 
 ```bash
 ./mvnw -B -ntp -Pcommunity-showcase -pl community-showcase clean package

@@ -19,7 +19,7 @@
         <dependency><groupId>com.jwebmp.plugins</groupId><artifactId>angular-material</artifactId></dependency>
         <dependency><groupId>com.jwebmp.plugins</groupId><artifactId>angular-graphql</artifactId></dependency>
         <dependency><groupId>com.graphql-java</groupId><artifactId>graphql-java</artifactId></dependency>
-        <dependency><groupId>guiced.net</groupId><artifactId>native-image</artifactId><version>${guiced.version}</version></dependency>
+        <dependency><groupId>com.guicedee</groupId><artifactId>native-image</artifactId><version>${guiced.version}</version></dependency>
     </dependencies>
     <build>
         <finalName>angular-catalog</finalName>
